@@ -342,8 +342,20 @@ el.innerHTML='<div class="empty">News could not load. Check your internet and tr
 }
 el.dataset.loading='';
 }
-
 function renderNews(items){
+$('newsList').innerHTML=items.map(a=>{
+let img=a.image||a.thumbnail||(a.enclosure&&a.enclosure.url)||'';
+return `
+<div class="newsitem">
+${img?`<img src="${safeURL(img)}" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:8px">`:''}
+<h3>${safe(a.title)}</h3>
+<p class="muted">${safe(a.domain||a.source||'News source')} · ${safe(a.seendate||a.pubDate||'')}</p>
+<a href="${safeURL(a.url||a.link)}" target="_blank" rel="noopener noreferrer">Read original article ↗</a>
+</div>`;
+}).join('')||'<div class="empty">No articles found.</div>';
+}
+
+
 $('newsList').innerHTML=items.map(a=>`
 <div class="newsitem">
 <h3>${safe(a.title)}</h3>
