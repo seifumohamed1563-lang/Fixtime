@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>FIXTIME — Global News, Sports & Community</title>
+<style>
+:root{
+  --bg:#080d19;
+  --panel:#111c30;
+  --panel2:#192842;
+  --text:#f4f7ff;
+  --muted:#99acc9;
+  --blue:#3888ff;
+  --accent:#66a8ff;
+  --line:#263754;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,Arial,sans-serif;
+  line-height:1.5;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;transition:opacity .15s ease,transform .15s ease}
+button:active{transform:scale(.98)}
+header{
+  height:64px;
+  background:rgba(15,25,44,.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px;color:var(--accent)}
+.logo span{color:#fff}
+.header-actions{display:flex;gap:8px}
+.iconbtn{
+  background:var(--panel2);
+  color:#fff;
+  padding:9px 12px;
+  border-radius:10px;
+  font-size:14px;
+}
+nav{
+  display:flex;
+  gap:6px;
+  overflow:auto;
+  background:#0e182a;
+  padding:9px 12px;
+  position:sticky;
+  top:64px;
+  z-index:19;
+  scrollbar-width:none;
+  border-bottom:1px solid var(--line);
+}
+nav::-webkit-scrollbar{display:none}
+nav button{
+  background:transparent;
+  color:var(--muted);
+  padding:9px 13px;
+  border-radius:9px;
+  white-space:nowrap;
+  font-size:14px;
+}
+nav button.active{background:var(--blue);color:#fff;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:15px}
+.page{display:none}
+.page.active{display:block}
+.hero{
+  background:linear-gradient(125deg,#102c5d,#3e2678,#113e63);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:16px;
+}
+.hero h1{font-size:26px;margin:8px 0}
+.hero p{color:#dce8ff;margin:0 0 14px}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:15px;
+  margin:12px 0;
+}
+h2{font-size:20px;margin:18px 0 10px}
+h3{font-size:16px;margin:6px 0}
+.muted{color:var(--muted);font-size:13px}
+.primary{
+  background:var(--blue);
+  color:#fff;
+  padding:10px 15px;
+  border-radius:10px;
+  font-weight:600;
+}
+.secondary{
+  background:var(--panel2);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:10px;
+}
+input,textarea,select{
+  width:100%;
+  background:#091224;
+  color:#fff;
+  border:1px solid #324666;
+  border-radius:10px;
+  padding:12px;
+  margin:6px 0;
+  outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+textarea{min-height:88px;resize:vertical}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:130px}
+.pillrow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.pill{
+  background:var(--panel2);
+  color:var(--muted);
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:13px;
+}
+.pill.active{background:var(--blue);color:#fff;font-weight:600}
+.avatar{
+  width:42px;
+  height:42px;
+  flex:0 0 42px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#3888ff,#a34bff);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  color:#fff;
+}
+.feedpost{
+  background:var(--panel);
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  margin:12px 0;
+}
+.posthead{display:flex;align-items:center;gap:10px}
+.posttext{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions button{
+  background:var(--panel2);
+  color:#fff;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:13px;
+}
+.actions button.liked{background:#b52d62}
+.newsitem{padding:15px 0;border-bottom:1px solid var(--line)}
+.newsitem img{
+  width:100%;
+  max-height:230px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:10px;
+  background:var(--panel2);
+}
+.newsitem a{
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:600;
+  display:inline-block;
+  margin-top:4px;
+}
+.tag{
+  display:inline-block;
+  background:#1a355e;
+  color:#b0d2ff;
+  padding:5px 10px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:600;
+}
+video,iframe,audio{
+  width:100%;
+  border-radius:12px;
+  background:#000;
+  margin-top:10px;
+  border:0;
+}
+iframe{min-height:250px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.grid .card{margin:0;text-align:center;font-weight:600}
+.bottom{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#0e182a;
+  border-top:1px solid var(--line);
+  padding:8px;
+  display:none;
+  justify-content:space-around;
+  z-index:30;
+}
+.bottom button{background:none;color:#fff;font-size:11px}
+footer{text-align:center;color:var(--muted);padding:34px 15px 72px}
+.empty{text-align:center;color:var(--muted);padding:22px}
+@media(max-width:600px){
+  main{padding:11px}
+  .hero h1{font-size:22px}
+  .bottom{display:flex}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">FIX<span>TIME</span></div>
+  <div class="header-actions">
+    <button class="iconbtn" onclick="showPage('notifications')">🔔</button>
+    <button class="iconbtn" onclick="showPage('profile')">👤</button>
+  </div>
+</header>
+
+<nav id="navigation">
+  <button class="active" onclick="showPage('home',this)">🏠 Home</button>
+  <button onclick="showPage('news',this)">🌍 News</button>
+  <button onclick="showPage('sports',this)">⚽ Sports</button>
+  <button onclick="showPage('videos',this)">🎬 Videos</button>
+  <button onclick="showPage('live',this)">📡 Live</button>
+  <button onclick="showPage('explore',this)">🔎 Explore</button>
+  <button onclick="showPage('profile',this)">👤 Profile</button>
+</nav>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <span class="tag">FIXTIME GLOBAL HUB</span>
+      <h1>Your World. Your Community.</h1>
+      <p>Global headlines, all sports, live streams, and community posts in one place.</p>
+      <div class="row">
+        <button class="primary" onclick="showPage('news')">Explore News</button>
+        <button class="secondary" onclick="showPage('sports')">All Sports</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>✍️ Create a Post</h2>
+      <textarea id="postInput" placeholder="What's happening around the world?"></textarea>
+      <input type="file" id="postImage" accept="image/*,video/*">
+      <button class="primary" onclick="publishPost()">Publish</button>
+    </div>
+
+    <h2>🌎 Community Feed</h2>
+    <div id="feed"></div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" class="page">
+    <div class="hero">
+      <span class="tag">WORLDWIDE RSS FEED</span>
+      <h1>🌍 Global News</h1>
+      <p>Latest headlines from international, African, and Ethiopian sources.</p>
+      <button class="primary" onclick="loadNews(true)">↻ Refresh News</button>
+    </div>
+    <input id="newsSearch" placeholder="Search headlines or sources..." oninput="filterNews()">
+    <div id="newsList"><div class="empty">Loading latest news...</div></div>
+  </section>
+
+  <!-- SPORTS -->
+  <section id="sports" class="page">
+    <div class="hero">
+      <span class="tag">ALL SPORTS</span>
+      <h1>⚽ Sports Center</h1>
+      <p>Football, basketball, tennis, athletics, F1, boxing and more.</p>
+    </div>
+    <div class="pillrow" id="sportPills">
+      <button class="pill active" onclick="setSportFilter('all',this)">All</button>
+      <button class="pill" onclick="setSportFilter('football',this)">⚽ Football</button>
+      <button class="pill" onclick="setSportFilter('basketball',this)">🏀 Basketball</button>
+      <button class="pill" onclick="setSportFilter('tennis',this)">🎾 Tennis</button>
+      <button class="pill" onclick="setSportFilter('athletics',this)">🏃 Athletics</button>
+      <button class="pill" onclick="setSportFilter('f1',this)">🏎️ F1</button>
+      <button class="pill" onclick="setSportFilter('boxing',this)">🥊 Boxing</button>
+    </div>
+    <div id="sportsNews"><div class="empty">Loading sports stories...</div></div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="videos" class="page">
+    <div class="hero">
+      <h1>🎬 Video Hub</h1>
+      <p>Preview video files locally on your device.</p>
+    </div>
+    <div class="card">
+      <h2>Preview a Video</h2>
+      <input type="file" id="videoInput" accept="video/*">
+      <button class="primary" onclick="previewVideo()">Play Preview</button>
+      <div id="videoPreview"></div>
+    </div>
+  </section>
+
+  <!-- LIVE -->
+  <section id="live" class="page">
+    <div class="hero">
+      <h1>📡 FIXTIME LIVE</h1>
+      <p>Load an authorized stream URL (.m3u8, .mp4/.mp3, or embed URL).</p>
+    </div>
+    <div class="card">
+      <input id="streamUrl" placeholder="https://example.com/stream.m3u8 or embed URL">
+      <select id="streamKind">
+        <option value="video">Video (.mp4 / .m3u8)</option>
+        <option value="audio">Audio / Radio</option>
+        <option value="embed">Embed Player (iframe)</option>
+      </select>
+      <div class="row">
+        <button class="primary" onclick="startStream()">▶ Start Stream</button>
+        <button class="secondary" onclick="stopStream()">⏹ Stop</button>
+      </div>
+      <div id="liveBox"><div class="empty">No stream active.</div></div>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section id="explore" class="page">
+    <div class="hero">
+      <h1>🔎 Explore</h1>
+      <p>Browse topics and sections.</p>
+    </div>
+    <input id="exploreSearch" placeholder="Search sections..." oninput="exploreItems()">
+    <div id="exploreResults" class="grid">
+      <div class="card">🌍 World News</div>
+      <div class="card">⚽ Football</div>
+      <div class="card">🏀 Basketball</div>
+      <div class="card">📡 Live Media</div>
+      <div class="card">🎬 Video Hub</div>
+      <div class="card">👤 Profile</div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile" class="page">
+    <div class="hero">
+      <h1>👤 My Profile</h1>
+      <p>Manage your display name and bio on this device.</p>
+    </div>
+    <div class="card">
+      <div class="avatar" id="profileAvatar">F</div>
+      <input id="profileName" placeholder="Your name">
+      <textarea id="profileBio" placeholder="Write your bio"></textarea>
+      <button class="primary" onclick="saveProfile()">Save Profile</button>
+      <p id="profileStatus" class="muted"></p>
+    </div>
+  </section>
+
+  <!-- NOTIFICATIONS -->
+  <section id="notifications" class="page">
+    <div class="hero">
+      <h1>🔔 Notifications</h1>
+      <p>Recent activity alerts.</p>
+    </div>
+    <div class="empty">No notifications yet.</div>
+  </section>
+</main>
+
+<div class="bottom">
+  <button onclick="showPage('home')">🏠<br>Home</button>
+  <button onclick="showPage('news')">🌍<br>News</button>
+  <button onclick="showPage('sports')">⚽<br>Sports</button>
+  <button onclick="showPage('live')">📡<br>Live</button>
+  <button onclick="showPage('profile')">👤<br>Me</button>
+</div>
+
+<footer>
+  <div class="logo">FIX<span>TIME</span></div>
+  <p class="muted">© 2026 FIXTIME — Everything happening in one world.</p>
+</footer>
+
+<script>
+const FEED_URL = "https://fixtime-rsss.seifumohamed9014.workers.dev/api/feed";
+const $ = id => document.getElementById(id);
+
+let allItems = [];
+let currentSport = "all";
+
+function safe(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function safeURL(u){
+  try{
+    const x = new URL(u);
+    return ["https:","http:"].includes(x.protocol) ? x.href : "#";
+  }catch{
+    return "#";
+  }
+}
+
+function showPage(id, btn){
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  $(id).classList.add("active");
+  document.querySelectorAll("#navigation button").forEach(b => b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  window.scrollTo(0, 0);
+  if(id === "news") loadNews();
+  if(id === "sports") loadSports();
+  if(id === "home") renderFeed();
+}
+
+function publishPost(){
+  const text = $("postInput").value.trim();
+  const file = $("postImage").files[0];
+  if(!text && !file) return alert("Write a post or choose media.");
+  const posts = JSON.parse(localStorage.getItem("fixPosts") || "[]");
+  const post = { id: Date.now(), text, date: new Date().toLocaleString(), media: null };
+
+  const done = () => {
+    posts.unshift(post);
+    localStorage.setItem("fixPosts", JSON.stringify(posts));
+    $("postInput").value = "";
+    $("postImage").value = "";
+    renderFeed();
+  };
+
+  if(file){
+    if(file.size > 5 * 1024 * 1024) return alert("Choose a file under 5 MB.");
+    const reader = new FileReader();
+    reader.onload = e => { post.media = e.target.result; done(); };
+    reader.readAsDataURL(file);
+  }else{
+    done();
+  }
+}
+
+function renderFeed(){
+  const posts = JSON.parse(localStorage.getItem("fixPosts") || "[]");
+  const name = localStorage.getItem("fixName") || "FIXTIME User";
+  $("feed").innerHTML = posts.map(p => `
+    <div class="feedpost">
+      <div class="posthead">
+        <div class="avatar">${safe(name.slice(0,1).toUpperCase())}</div>
+        <div><b>${safe(name)}</b><div class="muted">${safe(p.date)}</div></div>
+      </div>
+      <p class="posttext">${safe(p.text)}</p>
+      ${p.media ? `<img src="${safeURL(p.media)}" alt="" style="width:100%;border-radius:10px;max-height:380px;object-fit:contain">` : ""}
+      <div class="actions">
+        <button onclick="likePost(this)">♡ Like</button>
+        <button onclick="commentPost(${p.id})">💬 Comment</button>
+        <button onclick="deletePost(${p.id})">Delete</button>
+      </div>
+      <div id="comments${p.id}"></div>
+    </div>
+  `).join("") || '<div class="empty">No posts yet. Share your first update!</div>';
+}
+
+function likePost(btn){
+  btn.classList.toggle("liked");
+  btn.textContent = btn.classList.contains("liked") ? "♥ Liked" : "♡ Like";
+}
+
+function commentPost(id){
+  const c = prompt("Write your comment:");
+  if(!c) return;
+  const el = $("comments" + id);
+  const p = document.createElement("p");
+  p.textContent = "💬 " + c;
+  el.appendChild(p);
+}
+
+function deletePost(id){
+  if(!confirm("Delete this post?")) return;
+  const posts = JSON.parse(localStorage.getItem("fixPosts") || "[]").filter(p => p.id !== id);
+  localStorage.setItem("fixPosts", JSON.stringify(posts));
+  renderFeed();
+}
+
+async function fetchAllFeed(){
+  if(allItems.length) return allItems;
+  const r = await fetch(FEED_URL);
+  if(!r.ok) throw new Error("Feed failed");
+  const d = await r.json();
+  allItems = Array.isArray(d) ? d : (d.articles || d.items || []);
+  return allItems;
+}
+
+async function loadNews(force = false){
+  if(force) allItems = [];
+  $("newsList").innerHTML = '<div class="empty">Loading latest news...</div>';
+  try{
+    const list = await fetchAllFeed();
+    const newsOnly = list.filter(a => (a.cat || "news") !== "sport");
+    renderNewsList(newsOnly);
+  }catch{
+    $("newsList").innerHTML = '<div class="empty">Could not load news. Check connection and retry.</div>';
+  }
+}
+
+function renderNewsList(items){
+  $("newsList").innerHTML = items.map(a => `
+    <div class="newsitem">
+      ${a.image ? `<img src="${safeURL(a.image)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}
+      <h3>${safe(a.title)}</h3>
+      <p class="muted">${safe(a.name || "News source")} · ${safe(a.time ? new Date(a.time).toLocaleString() : "")}</p>
+      <a href="${safeURL(a.url || a.link)}" target="_blank" rel="noopener noreferrer">Read original article ↗</a>
+    </div>
+  `).join("") || '<div class="empty">No articles found.</div>';
+}
+
+function filterNews(){
+  const q = $("newsSearch").value.toLowerCase().trim();
+  const newsOnly = allItems.filter(a => (a.cat || "news") !== "sport");
+  renderNewsList(newsOnly.filter(a =>
+    !q || (a.title || "").toLowerCase().includes(q) || (a.name || "").toLowerCase().includes(q)
+  ));
+}
+
+function setSportFilter(sport, btn){
+  currentSport = sport;
+  document.querySelectorAll("#sportPills .pill").forEach(b => b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  loadSports();
+}
+
+async function loadSports(){
+  $("sportsNews").innerHTML = '<div class="empty">Loading sports stories...</div>';
+  try{
+    const list = await fetchAllFeed();
+    const sportsOnly = list.filter(a => {
+      if((a.cat || "") !== "sport") return false;
+      if(currentSport === "all") return true;
+      const txt = `${a.title || ""} ${a.name || ""}`.toLowerCase();
+      return txt.includes(currentSport) ||
+        (currentSport === "football" && (txt.includes("soccer") || txt.includes("premier") || txt.includes("champions"))) ||
+        (currentSport === "basketball" && txt.includes("nba")) ||
+        (currentSport === "f1" && (txt.includes("f1") || txt.includes("formula") || txt.includes("rpm")));
+    });
+
+    $("sportsNews").innerHTML = sportsOnly.map(a => `
+      <div class="newsitem">
+        ${a.image ? `<img src="${safeURL(a.image)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}
+        <h3>${safe(a.title)}</h3>
+        <p class="muted">${safe(a.name || "Sports source")} · ${safe(a.time ? new Date(a.time).toLocaleString() : "")}</p>
+        <a href="${safeURL(a.url || a.link)}" target="_blank" rel="noopener noreferrer">Read story ↗</a>
+      </div>
+    `).join("") || '<div class="empty">No sports stories found for this filter.</div>';
+  }catch{
+    $("sportsNews").innerHTML = '<div class="empty">Sports feed unavailable.</div>';
+  }
+}
+
+function previewVideo(){
+  const f = $("videoInput").files[0];
+  if(!f) return alert("Select a video file first.");
+  const url = URL.createObjectURL(f);
+  $("videoPreview").innerHTML = `<video controls playsinline src="${url}"></video>`;
+}
+
+function startStream(){
+  const raw = $("streamUrl").value.trim();
+  const kind = $("streamKind").value;
+  const u = safeURL(raw);
+  if(u === "#") return alert("Enter a valid http:// or https:// stream URL.");
+  if(kind === "audio") $("liveBox").innerHTML = `<audio controls autoplay src="${u}"></audio>`;
+  else if(kind === "embed") $("liveBox").innerHTML = `<iframe src="${u}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+  else $("liveBox").innerHTML = `<video controls autoplay playsinline src="${u}"></video>`;
+}
+
+function stopStream(){
+  $("liveBox").innerHTML = '<div class="empty">Stream stopped.</div>';
+}
+
+function saveProfile(){
+  const name = $("profileName").value.trim();
+  const bio = $("profileBio").value.trim();
+  localStorage.setItem("fixName", name);
+  localStorage.setItem("fixBio", bio);
+  $("profileAvatar").textContent = (name || "F").slice(0,1).toUpperCase();
+  $("profileStatus").textContent = "Profile saved on this device.";
+  renderFeed();
+}
+
+function exploreItems(){
+  const q = $("exploreSearch").value.toLowerCase().trim();
+  $("exploreResults").querySelectorAll(".card").forEach(c => {
+    c.style.display = c.textContent.toLowerCase().includes(q) ? "block" : "none";
+  });
+}
+
+const savedName = localStorage.getItem("fixName") || "";
+$("profileName").value = savedName;
+$("profileBio").value = localStorage.getItem("fixBio") || "";
+$("profileAvatar").textContent = (savedName || "F").slice(0,1).toUpperCase();
+renderFeed();
+</script>
+</body>
+</html>
